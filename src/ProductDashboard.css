@@ -1,0 +1,263 @@
+/* ProductDashboard.css */
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f8f9fa; 
+  background: linear-gradient(to right bottom, #cfe9ff, #eaf7ff);
+  font-family: system-ui, Arial, sans-serif;
+}
+
+h1 {
+  margin: 0; 
+}
+
+
+/* Tổng thể trang */
+.dashboard-container {
+  background: linear-gradient(135deg, #f0f4ff, #ffffff);
+  padding: 30px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #333;
+}
+
+/* Header */
+.dashboard-header {
+  background: #007bff;
+  color: white;
+  padding: 16px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Ô tìm kiếm */
+.dashboard-header input[type="text"] {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: #f1f3ff;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.dashboard-header input[type="text"]:focus {
+  background: white;
+  box-shadow: 0 0 0 2px #cfe2ff;
+}
+
+/* Dropdown */
+.dashboard-header select {
+  background-color: #f9faff;
+  border: 1px solid #c5d0ff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  box-shadow: 0 2px 5px rgba(0, 123, 255, 0.1);
+  transition: all 0.2s ease;
+}
+
+.dashboard-header select:hover {
+  background-color: #eef3ff;
+  border-color: #7da6ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-header select:focus {
+  border-color: #005eff;
+  box-shadow: 0 0 6px rgba(0, 94, 255, 0.3);
+}
+
+/* Bảng sản phẩm */
+table {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+th {
+  background: #f8f9ff;
+  color: #333;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+td {
+  background: #fff;
+  transition: background 0.3s;
+}
+
+tr:hover td {
+  background: #f5f8ff;
+}
+
+/* Phân trang */
+.pagination-container {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pagination-container button {
+  background: white;
+  border: 1px solid #007bff;
+  color: #007bff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin: 0 4px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.pagination-container button:hover {
+  background: #007bff;
+  color: white;
+}
+
+.pagination-container button[disabled] {
+  background: #ddd;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.pagination-container select {
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  padding: 6px;
+  margin-left: 6px;
+}
+
+tbody tr {
+  transition: background 0.15s ease;
+}
+
+.dashboard-container .table-wrapper {
+  contain: layout paint; 
+}
+
+/* ---------- Header Table Styling ---------- */
+.table-wrapper table thead tr {
+  background: linear-gradient(to bottom, #f7faff, #eef3ff);
+  border-bottom: 2px solid #d0def7;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* Chữ trong header */
+.table-wrapper th {
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #333;
+  letter-spacing: 0.4px;
+  padding: 14px 10px;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+/* Hover khi di chuột lên cột có thể sort */
+.table-wrapper th:hover {
+  background: #e8f0ff;
+  color: #007bff;
+  cursor: pointer;
+}
+
+/* Căn giữa nội dung + icon ↕ trong header */
+.table-wrapper th div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Làm icon sort (↕, ↑, ↓) rõ nét hơn */
+.table-wrapper th span {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Tạo đổ bóng nhẹ cho toàn bảng */
+.table-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  background: #fff;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+/* Header bo tròn góc trên */
+.table-wrapper table {
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+}
+
+
+
+/* Hover effect cho ảnh trong bảng Product Dashboard */
+.table-wrapper td:first-child img {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border 0.18s ease;
+  border: 2px solid transparent;
+}
+
+/* Khi di chuột vào ảnh: phóng to nhẹ + có border sáng */
+.table-wrapper td:first-child img:hover {
+  transform: scale(1.08);
+  border: 2px solid #92beed;
+  box-shadow: 0 0 12px rgba(46, 145, 252, 0.3);
+  border-radius: 12px;
+}
+
+/* ---------- Footer Select Styling (match header select) ---------- */
+.pagination-container select {
+  background-color: #f9faff;
+  border: 1px solid #c5d0ff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  box-shadow: 0 2px 5px rgba(0, 123, 255, 0.1);
+  transition: all 0.2s ease;
+}
+
+.pagination-container select:hover {
+  background-color: #eef3ff;
+  border-color: #7da6ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.pagination-container select:focus {
+  border-color: #005eff;
+  box-shadow: 0 0 6px rgba(0, 94, 255, 0.3);
+}
+
+
+
